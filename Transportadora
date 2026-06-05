@@ -1,0 +1,351 @@
+import java.util.Scanner;
+
+// Interface Transporte
+interface Transporte {
+    double calcularFrete(double peso, double altura, double largura, double distancia);
+}
+
+// Classe abstrata Veiculo
+abstract class Veiculo implements Transporte {
+    private int anoFabricacao;
+    private String marca;
+    private String modelo;
+    private String propulsao;
+
+    public Veiculo(int anoFabricacao, String marca, String modelo, String propulsao) {
+        this.anoFabricacao = anoFabricacao;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.propulsao = propulsao;
+    }
+
+    public int getAnoFabricacao() {
+        return anoFabricacao;
+    }
+
+    public void setAnoFabricacao(int anoFabricacao) {
+        this.anoFabricacao = anoFabricacao;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        this.marca = marca;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+
+    public String getPropulsao() {
+        return propulsao;
+    }
+
+    public void setPropulsao(String propulsao) {
+        this.propulsao = propulsao;
+    }
+}
+
+// Classe VeiculoTerreste
+class VeiculoTerreste extends Veiculo {
+    private int qtdeRodas;
+    private int qtdePortas;
+    private String placa;
+    private String chassi;
+
+    public VeiculoTerreste(int anoFabricacao, String marca, String modelo, String propulsao,
+                          int qtdeRodas, int qtdePortas, String placa, String chassi) {
+        super(anoFabricacao, marca, modelo, propulsao);
+        this.qtdeRodas = qtdeRodas;
+        this.qtdePortas = qtdePortas;
+        this.placa = placa;
+        this.chassi = chassi;
+    }
+
+    public int getQtdeRodas() {
+        return qtdeRodas;
+    }
+
+    public void setQtdeRodas(int qtdeRodas) {
+        this.qtdeRodas = qtdeRodas;
+    }
+
+    public int getQtdePortas() {
+        return qtdePortas;
+    }
+
+    public void setQtdePortas(int qtdePortas) {
+        this.qtdePortas = qtdePortas;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public String getChassi() {
+        return chassi;
+    }
+
+    public void setChassi(String chassi) {
+        this.chassi = chassi;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        double precoDiesel = 6.99;
+        return (peso + (altura * largura)) * (distancia * precoDiesel);
+    }
+}
+
+// Classe VeiculoAereo
+class VeiculoAereo extends Veiculo {
+    private String rab;
+    private int qtdeMotores;
+
+    public VeiculoAereo(int anoFabricacao, String marca, String modelo, String propulsao,
+                       String rab, int qtdeMotores) {
+        super(anoFabricacao, marca, modelo, propulsao);
+        this.rab = rab;
+        this.qtdeMotores = qtdeMotores;
+    }
+
+    public String getRab() {
+        return rab;
+    }
+
+    public void setRab(String rab) {
+        this.rab = rab;
+    }
+
+    public int getQtdeMotores() {
+        return qtdeMotores;
+    }
+
+    public void setQtdeMotores(int qtdeMotores) {
+        this.qtdeMotores = qtdeMotores;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        return 0;
+    }
+}
+
+// Classe VeiculoFluvial
+class VeiculoFluvial extends Veiculo {
+    private String nRegistroMarinha;
+    private double boca;
+    private double caladoAereo;
+
+    public VeiculoFluvial(int anoFabricacao, String marca, String modelo, String propulsao,
+                         String nRegistroMarinha, double boca, double caladoAereo) {
+        super(anoFabricacao, marca, modelo, propulsao);
+        this.nRegistroMarinha = nRegistroMarinha;
+        this.boca = boca;
+        this.caladoAereo = caladoAereo;
+    }
+
+    public String getNRegistroMarinha() {
+        return nRegistroMarinha;
+    }
+
+    public void setNRegistroMarinha(String nRegistroMarinha) {
+        this.nRegistroMarinha = nRegistroMarinha;
+    }
+
+    public double getBoca() {
+        return boca;
+    }
+
+    public void setBoca(double boca) {
+        this.boca = boca;
+    }
+
+    public double getCaladoAereo() {
+        return caladoAereo;
+    }
+
+    public void setCaladoAereo(double caladoAereo) {
+        this.caladoAereo = caladoAereo;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        return 0;
+    }
+}
+
+// Classe Caminhao
+class Caminhao extends VeiculoTerreste {
+    private int qtdeEixos;
+    private double capacidade;
+    private String carroceria;
+
+    public Caminhao(int anoFabricacao, String marca, String modelo, String propulsao,
+                   int qtdeRodas, int qtdePortas, String placa, String chassi,
+                   int qtdeEixos, double capacidade, String carroceria) {
+        super(anoFabricacao, marca, modelo, propulsao, qtdeRodas, qtdePortas, placa, chassi);
+        this.qtdeEixos = qtdeEixos;
+        this.capacidade = capacidade;
+        this.carroceria = carroceria;
+    }
+
+    public int getQtdeEixos() {
+        return qtdeEixos;
+    }
+
+    public void setQtdeEixos(int qtdeEixos) {
+        this.qtdeEixos = qtdeEixos;
+    }
+
+    public double getCapacidade() {
+        return capacidade;
+    }
+
+    public void setCapacidade(double capacidade) {
+        this.capacidade = capacidade;
+    }
+
+    public String getCarroceria() {
+        return carroceria;
+    }
+
+    public void setCarroceria(String carroceria) {
+        this.carroceria = carroceria;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        double precoDiesel = 6.99;
+        return (peso + (altura * largura)) * (distancia * precoDiesel);
+    }
+}
+
+// Classe Aviao
+class Aviao extends VeiculoAereo {
+    private double capacidadeCarga;
+    private double mtow;
+
+    public Aviao(int anoFabricacao, String marca, String modelo, String propulsao,
+                String rab, int qtdeMotores, double capacidadeCarga, double mtow) {
+        super(anoFabricacao, marca, modelo, propulsao, rab, qtdeMotores);
+        this.capacidadeCarga = capacidadeCarga;
+        this.mtow = mtow;
+    }
+
+    public double getCapacidadeCarga() {
+        return capacidadeCarga;
+    }
+
+    public void setCapacidadeCarga(double capacidadeCarga) {
+        this.capacidadeCarga = capacidadeCarga;
+    }
+
+    public double getMtow() {
+        return mtow;
+    }
+
+    public void setMtow(double mtow) {
+        this.mtow = mtow;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        double precoQuerosene = 9.99;
+        return ((peso * mtow) * (altura * largura)) * (distancia * precoQuerosene);
+    }
+}
+
+// Classe PortaContainer
+class PortaContainer extends VeiculoFluvial {
+    private double capacidadeCarga;
+    private String categoria;
+
+    public PortaContainer(int anoFabricacao, String marca, String modelo, String propulsao,
+                         String nRegistroMarinha, double boca, double caladoAereo,
+                         double capacidadeCarga, String categoria) {
+        super(anoFabricacao, marca, modelo, propulsao, nRegistroMarinha, boca, caladoAereo);
+        this.capacidadeCarga = capacidadeCarga;
+        this.categoria = categoria;
+    }
+
+    public double getCapacidadeCarga() {
+        return capacidadeCarga;
+    }
+
+    public void setCapacidadeCarga(double capacidadeCarga) {
+        this.capacidadeCarga = capacidadeCarga;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    @Override
+    public double calcularFrete(double peso, double altura, double largura, double distancia) {
+        return (peso + (altura * largura)) * distancia;
+    }
+}
+
+// Classe Transportadora
+class Transportadora {
+    public double calcularFreteTransporte(Transporte transporte, double peso, double altura, double largura, double distancia) {
+        return transporte.calcularFrete(peso, altura, largura, distancia);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Calculadora de Frete Transportadora ===");
+        System.out.print("Digite o peso da encomenda (kg): ");
+        double peso = scanner.nextDouble();
+
+        System.out.print("Digite a altura (m): ");
+        double altura = scanner.nextDouble();
+
+        System.out.print("Digite a largura (m): ");
+        double largura = scanner.nextDouble();
+
+        System.out.print("Digite a distância (km): ");
+        double distancia = scanner.nextDouble();
+
+        Transportadora transportadora = new Transportadora();
+
+        // Criando instâncias dos veículos
+        Caminhao caminhao = new Caminhao(2023, "Scania", "R450", "Diesel",
+                                        18, 2, "ABC-1234", "123456789",
+                                        3, 25000, "Baú");
+
+        Aviao aviao = new Aviao(2022, "Boeing", "747", "Querosene",
+                               "RAB-123456", 4, 100000, 412775);
+
+        PortaContainer container = new PortaContainer(2021, "Maersk", "Triple-E", "Diesel",
+                                                      "MAR-123456", 32.8, 15.7,
+                                                      18000, "Ultra Large Container Vessels");
+
+        double freteCaminhao = transportadora.calcularFreteTransporte(caminhao, peso, altura, largura, distancia);
+        double freteAviao = transportadora.calcularFreteTransporte(aviao, peso, altura, largura, distancia);
+        double freteContainer = transportadora.calcularFreteTransporte(container, peso, altura, largura, distancia);
+
+        System.out.println("\n=== Resultados do Frete ===");
+        System.out.printf("Frete por Caminhão: R$ %.2f%n", freteCaminhao);
+        System.out.printf("Frete por Avião: R$ %.2f%n", freteAviao);
+        System.out.printf("Frete por PortaContainer: R$ %.2f%n", freteContainer);
+
+        scanner.close();
+    }
+}
